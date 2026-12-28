@@ -1,5 +1,5 @@
 """Render and lay out the review sheet: every stage, and every item on the cub.
-usage: python3 sheet.py [tile=300] [supersample=2]"""
+usage: [PET=unicorn] python3 sheet.py [tile=300] [supersample=2]"""
 import subprocess
 import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -47,12 +47,12 @@ def tile(stage, worn=(), egg=None):
     if egg:
         im.alpha_composite(layer('cub', egg))
         return im
+    if stage == 'legend':
+        im.alpha_composite(layer(stage, 'halo'))
     order = ['tail', 'body', *[w for w in worn if w in CLOTHES], *[w for w in worn if w not in CLOTHES | HEAD],
              'head', *[w for w in worn if w in HEAD]]
     for name in order:
         im.alpha_composite(layer(stage, name))
-    if stage == 'legend':
-        im.alpha_composite(layer(stage, 'halo'))
     return im
 
 
