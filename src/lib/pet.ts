@@ -363,6 +363,17 @@ export function toggleAccessory(pet: PetState, id: string): PetState {
   return { ...pet, worn };
 }
 
+/**
+ * Changes which animal the pet is. Everything else stays: XP, accessories, clothes, home and food. A pet
+ * still called by its species' name takes the new one; a name the learner chose is kept.
+ */
+export function changeSpecies(pet: PetState, speciesId: string): PetState {
+  const next = SPECIES.find((s) => s.id === speciesId);
+  if (!next || next.id === pet.species) return pet;
+  const name = pet.name === speciesOf(pet).name ? next.name : pet.name;
+  return { ...pet, species: next.id, name };
+}
+
 /** Switches to a premium design (named after it), or back to the species' own look with null. */
 export function applyDesign(pet: PetState, design: PetDesign | null): PetState {
   return design ? { ...pet, name: design.name, design } : { ...pet, design: null };

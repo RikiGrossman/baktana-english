@@ -67,6 +67,7 @@ import { helpProject, rushProject, settleHome, startProject, toggleOutfit } from
 import {
   adoptPet,
   applyDesign,
+  changeSpecies,
   growPet,
   hasAbility,
   petBadge,
@@ -1057,6 +1058,7 @@ function Screens() {
               updatePet((p) => (p ? { ...p, home: rushed.home } : p));
             }}
             onWear={(id) => updatePet((p) => (p ? { ...p, home: toggleOutfit(p.home, id) } : p))}
+            onChangeSpecies={(species) => updatePet((p) => p && changeSpecies(p, species))}
             onFeed={(id) => updatePet((p) => p && { ...p, food: feed(p.food, id).pantry })}
             onBuyFood={(id) => {
               if (!pet) return;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { adoptPet, parsePet } from './pet';
+import { adoptPet, changeSpecies, parsePet } from './pet';
 import { FOOD_MAX, FOODS, buyFood, feed, initialPantry, lessonFood, parsePantry, requestSentence } from './pet-food';
 
 describe('pet food', () => {
@@ -65,5 +65,13 @@ describe('pet food', () => {
     expect(pet).toMatchObject({ name: 'טייגר', stageSeen: 2, accessories: ['scarf'], worn: { neck: 'scarf' } });
     expect(pet.food).toEqual(initialPantry());
     expect(pet.hatchShown).toBe(false);
+  });
+
+  it('keeps everything when the animal is changed', () => {
+    const pet = { ...adoptPet('unicorn', '')!, accessories: ['scarf'], food: lessonFood(initialPantry(), true) };
+    const tiger = changeSpecies(pet, 'tiger');
+    expect(tiger).toEqual({ ...pet, species: 'tiger', name: 'נמר' });
+    expect(changeSpecies({ ...pet, name: 'ניצוץ' }, 'tiger').name).toBe('ניצוץ');
+    expect(changeSpecies(pet, 'cat')).toBe(pet);
   });
 });
