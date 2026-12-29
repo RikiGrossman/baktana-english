@@ -39,7 +39,11 @@ static V itemShade(V p,V n,V vd,V li,float nh,float a,float sh){
    if(u.z>.2f&&u.x>.24f&&u.x<.40f&&u.y<-.03f&&u.y>-.19f&&(u.y>-.045f||fabsf(u.x-.25f)<.008f||fabsf(u.x-.39f)<.008f||u.y<-.178f))col=v(.45f,.48f,.55f);
    if(u.z>.2f&&fabsf(u.x-.29f)<.014f&&u.y>-.05f&&u.y<.07f)col=v(.02f,.12f,.55f);if(u.z>.2f&&fabsf(u.x-.34f)<.014f&&u.y>-.05f&&u.y<.045f)col=red;}}break;
  case HALO:{V g=mul(v(1.5f,.95f,.22f),.8f+.5f*cl(n.y)+1.2f*powf(nh,8));return g;}
- case EGG:case CRACKED:{col=v(.82f,.70f,.50f);float nn=noise(mul(u,5))-.5f,x=fabsf(q.x);
+ case EGG:case CRACKED:{if(UNI){col=v(.80f,.72f,.80f);float nn=noise(mul(u,3));col=mix(col,v(.75f,.30f,.55f),ss(.35f,.75f,sinf(q.y*11+nn*4)));col=mix(col,v(.25f,.55f,.80f),ss(.6f,.9f,sinf(q.y*11+nn*4+2.6f)));
+   float ga=atan2f(q.x,q.z)*3.2f,gy=q.y*4.2f;float fx=ga-floorf(ga)-.5f,fy=gy-floorf(gy)-.5f;if(hs((int)floorf(ga),(int)floorf(gy),3)>.55f&&star(fx*.3f,fy*.24f,.085f)<0)col=v(1.0f,.72f,.18f);
+   if(it==CRACKED){float z=atan2f(q.x,q.z)*5;float line=q.y-.2f-.13f*fabsf(z-floorf(z)-.5f)*2;if(fabsf(line)<.022f)col=v(.12f,.04f,.12f);else if(line>0&&fabsf(line)<.045f)col=white;}
+   gl=.45f;ex=30;weave=1;break;}
+  col=v(.82f,.70f,.50f);float nn=noise(mul(u,5))-.5f,x=fabsf(q.x);
   float st=ss(.45f,.72f,sinf(q.y*15+nn*4+x*3))*ss(.2f,.4f,x+nn*.25f);st=fmaxf(st,ss(.55f,.8f,sinf(atan2f(q.x,q.z)*7+nn*3))*ss(.42f,.62f,q.y+nn*.2f));
   col=mix(col,v(.72f,.22f,.03f),ss(.05f,.4f,noise(mul(u,2.3f))-.3f)+.2f*ss(-.1f,-.6f,q.y));col=mix(col,v(.07f,.035f,.02f),st);if(noise(mul(u,34))>.74f)col=mul(col,.6f);
   if(it==CRACKED){float z=atan2f(q.x,q.z)*5;float tri=fabsf(z-floorf(z)-.5f)*2;float line=q.y-.2f-.13f*tri-.07f*(noise(mul(u,6))-.5f);float t=fabsf(line);

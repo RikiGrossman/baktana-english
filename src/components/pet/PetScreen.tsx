@@ -40,6 +40,8 @@ interface Props {
   canDesignWithAi: boolean;
   onAdopt: (species: string, name: string) => void;
   onToggleAccessory: (id: string) => void;
+  /** Swaps the animal, keeping everything the pet has. */
+  onChangeSpecies?: (species: string) => void;
   /** Feeding the drawn pet. */
   onFeed?: (id: FoodId) => void;
   onBuyFood?: (id: FoodId) => void;
@@ -326,6 +328,30 @@ function PetHome(props: Props & { pet: PetState }) {
           );
         })}
       </ol>
+
+      {props.onChangeSpecies && !pet.design && (
+        <>
+          <h3>
+            <Icon name="paw-print" /> להחליף חיה
+          </h3>
+          <p className="muted">השם, השלב, האביזרים, הבגדים, הבית והאוכל נשארים. אפשר לחזור מתי שרוצים.</p>
+          <div className="pet-species" role="radiogroup" aria-label="סוג החיה">
+            {SPECIES.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                role="radio"
+                aria-checked={pet.species === s.id}
+                className={`pet-species-item${pet.species === s.id ? ' selected' : ''}`}
+                onClick={() => props.onChangeSpecies?.(s.id)}
+              >
+                <span aria-hidden="true">{s.looks[2]}</span>
+                <span>{s.name}</span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
 
       <h3>
         <Icon name="users" /> עם חברים

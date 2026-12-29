@@ -8,6 +8,7 @@ Offline renderer for the realistic pets. Nothing here ships in the app except th
 - `items.h` – shapes of the 12 accessories, 5 clothes, the legend halo and the egg.
 - `shade.h` – their materials.
 - `main.h` – the command line.
+- `unicorn.h`, `unicorn-hair.h` – the unicorn: head, horn, hooves, coat, and the mane and tail grown as locks. Body, ages, eyes and items are shared with the tiger. Run with `PET=unicorn` (also for `sheet.py`); `export.py` only exports the tiger so far.
 
 ```sh
 gcc -O3 -march=native -ffast-math -fopenmp pet.c -o pet -lm
