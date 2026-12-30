@@ -2,7 +2,7 @@ import { useRef, useState, type PointerEvent } from 'react';
 import { FOODS, requestSentence, type FoodId, type Pantry } from '../../lib/pet-food';
 import { canSpeak, speak } from '../../lib/speech';
 import { Icon } from '../Icon';
-import { tigerLayer } from './tiger-layers';
+import { foodImage } from './pet-layers';
 
 interface Props {
   name: string;
@@ -87,7 +87,7 @@ export function PetFeeding({ name, pantry, gems, onOffer, onBuy, answer }: Props
                 dragged.current = false;
               }}
             >
-              <img src={tigerLayer(food.id)} alt="" draggable={false} />
+              <img src={foodImage(food.id)} alt="" draggable={false} />
               <span className="pet-food-count" aria-hidden="true">
                 {pantry.stock[food.id]}
               </span>
@@ -104,9 +104,7 @@ export function PetFeeding({ name, pantry, gems, onOffer, onBuy, answer }: Props
           </li>
         ))}
       </ul>
-      {drag && (
-        <img className="pet-food-ghost" src={tigerLayer(drag.id)} alt="" style={{ left: drag.x, top: drag.y }} />
-      )}
+      {drag && <img className="pet-food-ghost" src={foodImage(drag.id)} alt="" style={{ left: drag.x, top: drag.y }} />}
     </section>
   );
 }

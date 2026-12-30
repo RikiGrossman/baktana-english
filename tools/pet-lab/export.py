@@ -1,6 +1,7 @@
-"""Render the app's tiger layers and convert them to WebP in src/assets/pet/tiger/.
+"""Render a drawn pet's app layers and convert them to WebP in src/assets/pet/<pet>/.
 
-usage: python3 export.py [size=560] [supersample=3]
+usage: python3 export.py [tiger|unicorn] [size=560] [supersample=3]
+The six foods are shared, and exported with the tiger.
 """
 import glob
 import os
@@ -9,9 +10,11 @@ import sys
 
 from PIL import Image
 
-SIZE = sys.argv[1] if len(sys.argv) > 1 else '560'
-SS = sys.argv[2] if len(sys.argv) > 2 else '3'
-OUT = os.path.join(os.path.dirname(__file__), '../../src/assets/pet/tiger')
+PET = sys.argv[1] if len(sys.argv) > 1 else 'tiger'
+SIZE = sys.argv[2] if len(sys.argv) > 2 else '560'
+SS = sys.argv[3] if len(sys.argv) > 3 else '3'
+OUT = os.path.join(os.path.dirname(__file__), '../../src/assets/pet', PET)
+os.environ['PET'] = PET
 BODY = ['tail', 'body', 'head', 'blink']
 ITEMS = ['scarf', 'cap', 'bow', 'headphones', 'glasses', 'grad', 'medal', 'tophat', 'crown', 'ribbon', 'team-medal',
          'gold-medal', 'shirt', 'vest', 'jacket', 'kimono', 'labcoat']
@@ -30,7 +33,7 @@ def convert(pam, name, size=None):
 
 os.makedirs(OUT, exist_ok=True)
 for stage in ('cub', 'teen', 'adult', 'legend'):
-    extra = ['egg', 'cracked', *FOODS] if stage == 'cub' else ['halo'] if stage == 'legend' else []
+    extra = ['egg', 'cracked', *(FOODS if PET == 'tiger' else [])] if stage == 'cub' else ['halo'] if stage == 'legend' else []
     subprocess.run(['./pet', SIZE, SS, stage, *BODY, *ITEMS, *extra], check=True)
     for name in BODY + ITEMS + extra:
         food = name in FOODS

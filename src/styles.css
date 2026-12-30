@@ -4575,7 +4575,7 @@ button.pet-avatar {
   animation: shake 0.6s ease;
 }
 
-/* The drawn pet: layers on one square canvas, moved with CSS only. */
+/* The drawn pets: layers on one square canvas, moved with CSS only. */
 .pet-avatar.drawn.medium {
   width: 128px;
   height: 128px;
@@ -4585,11 +4585,11 @@ button.pet-avatar {
   height: auto;
   aspect-ratio: 1;
 }
-.tiger,
-.tiger img,
-.tiger-all,
-.tiger-trunk,
-.tiger-head {
+.critter,
+.critter img,
+.critter-all,
+.critter-trunk,
+.critter-head {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -4597,7 +4597,7 @@ button.pet-avatar {
   pointer-events: none;
   user-select: none;
 }
-.tiger-shadow {
+.critter-shadow {
   position: absolute;
   left: 18%;
   right: 22%;
@@ -4606,42 +4606,42 @@ button.pet-avatar {
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(0, 0, 0, 0.45), transparent);
 }
-.tiger-all {
+.critter-all {
   transform-origin: 47% 95%;
 }
-.tiger-tail {
+.critter-tail {
   transform-origin: 56% 85%;
-  animation: tiger-wag 2.8s ease-in-out infinite;
+  animation: critter-wag 2.8s ease-in-out infinite;
 }
-.tiger-trunk {
+.critter-trunk {
   transform-origin: 47% 95%;
-  animation: tiger-breathe 3.2s ease-in-out infinite;
+  animation: critter-breathe 3.2s ease-in-out infinite;
 }
-.tiger-head {
+.critter-head {
   transform-origin: 47% var(--neck);
-  animation: tiger-nod 3.2s ease-in-out infinite;
+  animation: critter-nod 3.2s ease-in-out infinite;
 }
-.tiger .tiger-lids {
+.critter .critter-lids {
   opacity: 0;
-  animation: tiger-blink 4.6s infinite;
+  animation: critter-blink 4.6s infinite;
 }
-.tiger.egg img {
+.critter.egg img {
   transform-origin: 50% 90%;
-  animation: tiger-egg 3s ease-in-out infinite;
+  animation: critter-egg 3s ease-in-out infinite;
 }
-.tiger.still * {
+.critter.still * {
   animation: none;
 }
 /* Hatching: the cracked egg shakes, then gives way to the cub. */
-.tiger .tiger-shell {
+.critter .critter-shell {
   opacity: 0;
   transform-origin: 50% 90%;
-  animation: tiger-hatch 2.2s ease-in forwards;
+  animation: critter-hatch 2.2s ease-in forwards;
 }
-.tiger.hatching .tiger-all {
-  animation: tiger-born 2.6s ease-out backwards;
+.critter.hatching .critter-all {
+  animation: critter-born 2.6s ease-out backwards;
 }
-.tiger-crumbs i {
+.critter-crumbs i {
   position: absolute;
   top: var(--mouth);
   left: 47%;
@@ -4651,66 +4651,66 @@ button.pet-avatar {
   background: #c68a45;
   opacity: 0;
 }
-.tiger-crumbs i:nth-child(1) {
+.critter-crumbs i:nth-child(1) {
   margin-left: -7%;
 }
-.tiger-crumbs i:nth-child(2) {
+.critter-crumbs i:nth-child(2) {
   margin-left: -3%;
 }
-.tiger-crumbs i:nth-child(4) {
+.critter-crumbs i:nth-child(4) {
   margin-left: 3%;
 }
-.tiger-crumbs i:nth-child(5) {
+.critter-crumbs i:nth-child(5) {
   margin-left: 6%;
 }
-.pet-avatar.eat .tiger-lids,
-.pet-avatar.smile .tiger-lids {
+.pet-avatar.eat .critter-lids,
+.pet-avatar.smile .critter-lids {
   animation:
-    tiger-shut 1.4s steps(1) forwards,
-    tiger-blink 4.6s 1.4s infinite;
+    critter-shut 1.4s steps(1) forwards,
+    critter-blink 4.6s 1.4s infinite;
 }
-.pet-avatar.eat .tiger-head {
-  animation: tiger-chew 0.36s ease-in-out 4;
+.pet-avatar.eat .critter-head {
+  animation: critter-chew 0.36s ease-in-out 4;
 }
-.pet-avatar.eat .tiger-crumbs i {
-  animation: tiger-crumb 1.5s ease-in 0.3s forwards;
+.pet-avatar.eat .critter-crumbs i {
+  animation: critter-crumb 1.5s ease-in 0.3s forwards;
 }
-.pet-avatar.eat .tiger-all {
-  animation: tiger-hop 0.55s ease 1.4s;
+.pet-avatar.eat .critter-all {
+  animation: critter-hop 0.55s ease 1.4s;
 }
-.pet-avatar.smile .tiger-tail {
-  animation: tiger-wag 0.5s ease-in-out 3;
+.pet-avatar.smile .critter-tail {
+  animation: critter-wag 0.5s ease-in-out 3;
 }
-.pet-avatar.trick-0 .tiger {
+.pet-avatar.trick-0 .critter {
   animation: pet-spin 0.7s ease;
 }
-.pet-avatar.trick-1 .tiger {
+.pet-avatar.trick-1 .critter {
   animation: pet-jump 0.7s ease;
 }
-.pet-avatar.trick-2 .tiger {
+.pet-avatar.trick-2 .critter {
   animation: shake 0.6s ease;
 }
-@keyframes tiger-hop {
+@keyframes critter-hop {
   50% {
     transform: translateY(-6%) scale(0.98, 1.03);
   }
 }
-@keyframes tiger-wag {
+@keyframes critter-wag {
   50% {
     transform: rotate(6deg);
   }
 }
-@keyframes tiger-breathe {
+@keyframes critter-breathe {
   50% {
     transform: scale(1.008, 1.016);
   }
 }
-@keyframes tiger-nod {
+@keyframes critter-nod {
   50% {
     transform: translateY(-0.8%) rotate(0.8deg);
   }
 }
-@keyframes tiger-blink {
+@keyframes critter-blink {
   0%,
   95% {
     opacity: 0;
@@ -4720,7 +4720,7 @@ button.pet-avatar {
     opacity: 1;
   }
 }
-@keyframes tiger-shut {
+@keyframes critter-shut {
   0% {
     opacity: 1;
   }
@@ -4728,12 +4728,12 @@ button.pet-avatar {
     opacity: 0;
   }
 }
-@keyframes tiger-chew {
+@keyframes critter-chew {
   50% {
     transform: translateY(1.6%) scale(1.02, 0.97);
   }
 }
-@keyframes tiger-crumb {
+@keyframes critter-crumb {
   0% {
     opacity: 1;
     transform: translateY(0);
@@ -4747,7 +4747,7 @@ button.pet-avatar {
     transform: translateY(1800%);
   }
 }
-@keyframes tiger-egg {
+@keyframes critter-egg {
   0%,
   70%,
   100% {
@@ -4762,7 +4762,7 @@ button.pet-avatar {
     transform: rotate(5deg);
   }
 }
-@keyframes tiger-hatch {
+@keyframes critter-hatch {
   0% {
     opacity: 1;
     transform: rotate(0);
@@ -4784,7 +4784,7 @@ button.pet-avatar {
     transform: scale(1.25);
   }
 }
-@keyframes tiger-born {
+@keyframes critter-born {
   0%,
   70% {
     opacity: 0;
@@ -4890,8 +4890,8 @@ button.pet-avatar {
   pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .tiger,
-  .tiger * {
+  .critter,
+  .critter * {
     animation: none !important;
   }
 }
