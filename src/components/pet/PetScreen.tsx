@@ -17,7 +17,7 @@ import {
 import type { PetDesign } from '../../../shared/pet-design';
 import { feed, requestSentence, type FoodId } from '../../lib/pet-food';
 import { speak } from '../../lib/speech';
-import { isDrawn, PetAvatar } from './PetAvatar';
+import { drawnSpecies, PetAvatar } from './PetAvatar';
 import { PetFeeding } from './PetFeeding';
 import { PetDesigner } from './PetDesigner';
 import { PetHouse } from './PetHouse';
@@ -123,7 +123,7 @@ function PetHome(props: Props & { pet: PetState }) {
   const [answer, setAnswer] = useState<'ate' | 'other' | null>(null);
   const nextSentence = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(nextSentence.current), []);
-  const drawn = isDrawn(pet);
+  const drawn = drawnSpecies(pet) !== null;
   const [hatching] = useState(() => drawn && look.stage === 1 && !pet.hatchShown);
   const { onHatched } = props;
   useEffect(() => {

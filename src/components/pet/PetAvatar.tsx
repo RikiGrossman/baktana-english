@@ -1,7 +1,8 @@
 import { useState, type CSSProperties } from 'react';
 import { homeItem } from '../../lib/pet-home';
 import { accessoryById, hasAbility, petLook, STAGES, type PetState } from '../../lib/pet';
-import { TigerPet } from './TigerPet';
+import { DrawnPet } from './DrawnPet';
+import { DRAWN_PETS, type DrawnSpecies } from './pet-layers';
 
 interface Props {
   pet: PetState;
@@ -15,8 +16,9 @@ interface Props {
   hatching?: boolean;
 }
 
-/** The tiger is drawn; premium designs and the other species are still emoji. */
-export const isDrawn = (pet: PetState) => pet.species === 'tiger' && !pet.design;
+/** The species' drawing, or null: premium designs and the species not drawn yet are emoji. */
+export const drawnSpecies = (pet: PetState): DrawnSpecies | null =>
+  (!pet.design && DRAWN_PETS.find((s) => s === pet.species)) || null;
 
 /** The pet as it looks now: stage, glow color, premium traits and worn accessories. */
 export function PetAvatar({ pet, xp, size = 'medium', interactive = false, mood, hatching }: Props) {
@@ -28,7 +30,7 @@ export function PetAvatar({ pet, xp, size = 'medium', interactive = false, mood,
     .filter((a) => !!a);
   const outfit = pet.home.outfit ? homeItem(pet.home.outfit) : undefined;
   const label = `${pet.name} – ${STAGES[look.stage].name}${worn.length ? `, עם ${worn.map((a) => a.name).join(', ')}` : ''}${outfit && look.stage > 0 ? `, לובשת ${outfit.name}` : ''}`;
-  const drawn = isDrawn(pet);
+  const drawn = drawnSpecies(pet);
   const className = `pet-avatar ${size} stage-${look.stage}${drawn ? ' drawn' : ''}${trick ? ` trick-${trick % 3}` : ''}${mood ? ` ${mood.kind}` : ''}`;
   const style = { '--pet-color': look.color } as CSSProperties;
   const body = (
@@ -40,7 +42,8 @@ export function PetAvatar({ pet, xp, size = 'medium', interactive = false, mood,
         </span>
       ))}
       {drawn ? (
-        <TigerPet
+        <DrawnPet
+          species={drawn}
           // A new reaction starts the animations over.
           key={mood?.n ?? 0}
           stage={look.stage}

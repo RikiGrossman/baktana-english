@@ -8,13 +8,14 @@ Offline renderer for the realistic pets. Nothing here ships in the app except th
 - `items.h` – shapes of the 12 accessories, 5 clothes, the legend halo and the egg.
 - `shade.h` – their materials.
 - `main.h` – the command line.
-- `unicorn.h`, `unicorn-hair.h` – the unicorn: head, horn, hooves, coat, and the mane and tail grown as locks. Body, ages, eyes and items are shared with the tiger. Run with `PET=unicorn` (also for `sheet.py`); `export.py` only exports the tiger so far.
+- `unicorn.h`, `unicorn-hair.h` – the unicorn: head, horn, hooves, coat, and the mane and tail grown as locks. Body, ages, eyes and items are shared with the tiger. Run with `PET=unicorn` (also for `sheet.py`).
 
 ```sh
 gcc -O3 -march=native -ffast-math -fopenmp pet.c -o pet -lm
 ./pet 500 3 cub tail body head blink scarf cap   # size, supersampling, age, layers
 python3 sheet.py 420 3                           # review sheet out.png: all stages, all items on the cub
-python3 export.py                                # render every app layer into src/assets/pet/tiger (about 4 min on 4 cores)
+python3 export.py tiger                          # render every app layer into src/assets/pet/tiger (about 4 min on 4 cores)
+python3 export.py unicorn                        # the same for the unicorn
 ```
 
 Ages: `cub`, `teen`, `adult`, `legend`. Layers: `tail`, `body`, `head`, `blink` (closed eyes), `egg`, `cracked`, `halo`, the six foods (`apple`, `banana`, `carrot`, `fish`, `bread`, `cookie`), or an item id (the ids of `ACCESSORIES` in `src/lib/pet.ts` and of the clothes in `src/lib/pet-home.ts`). Output is `<age>_<layer>.pam`. Python needs Pillow.
